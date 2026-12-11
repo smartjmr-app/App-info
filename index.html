@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartJMR by ScaleAxis — Digital Joint Measurement &amp; Billing Platform</title>
+<meta name="description" content="SmartJMR by ScaleAxis helps civil construction and engineering teams digitize Joint Measurement Reports (JMR), 3-tier sign-offs, deductions, A4 PDFs, and RA bill Excel exports." />
+<style>
+  :root { --navy:#0f294a; --blue:#1e3a8a; --sky:#38bdf8; --amber:#f59e0b; --green:#059669; --bg:#f8fafc; --text:#1e293b; --muted:#475569; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  body { background:var(--bg); color:var(--text); line-height:1.6; }
+  a { text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  nav { background:#fff; border-bottom:1px solid #e2e8f0; position:sticky; top:0; z-index:40; }
+  .nav-in { display:flex; justify-content:space-between; align-items:center; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--navy); }
+  .brand small { display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:-4px; }
+  .nav-links { display:flex; gap:18px; align-items:center; }
+  .nav-links a { color:var(--muted); font-weight:600; font-size:14px; }
+  .btn { display:inline-block; background:var(--blue); color:#fff; padding:11px 20px; border-radius:9px; font-weight:700; font-size:14px; border:none; cursor:pointer; }
+  .btn-out { background:#fff; color:var(--navy); border:1.5px solid #cbd5e1; }
+  .btn-amb { background:var(--amber); color:#0f294a; }
+  .hero { background:linear-gradient(135deg,#0f294a 0%,#1e3a8a 100%); color:#fff; padding:68px 20px; text-align:center; }
+  .badge { display:inline-block; background:rgba(56,189,248,.16); color:#7dd3fc; border:1px solid rgba(56,189,248,.35); padding:5px 14px; border-radius:99px; font-size:12px; font-weight:700; margin-bottom:16px; }
+  .hero h1 { font-size:clamp(28px,5vw,44px); font-weight:800; max-width:780px; margin:0 auto 14px; line-height:1.2; }
+  .hero p { font-size:17px; color:#cbd5e1; max-width:650px; margin:0 auto 28px; }
+  .hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .sec { padding:60px 20px; }
+  .sec-title { text-align:center; margin-bottom:28px; }
+  .sec-title h2 { font-size:28px; color:var(--navy); font-weight:800; }
+  .sec-title p { color:var(--muted); font-size:15px; margin-top:6px; }
+  .tog-wrap { display:flex; justify-content:center; margin-bottom:30px; }
+  .tog { background:#e2e8f0; padding:4px; border-radius:99px; display:inline-flex; gap:4px; }
+  .tog button { border:none; padding:8px 18px; border-radius:99px; font-weight:700; font-size:13px; cursor:pointer; background:transparent; color:var(--muted); }
+  .tog button.act { background:var(--navy); color:#fff; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:22px; box-shadow:0 2px 8px rgba(15,41,74,.04); }
+  .card h3 { font-size:17px; color:var(--navy); margin:8px 0 6px; }
+  .card p { font-size:14px; color:var(--muted); }
+  .ico { width:40px; height:40px; border-radius:10px; background:#eff6ff; color:var(--blue); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; }
+  .price-card { display:flex; flex-direction:column; justify-content:space-between; }
+  .price-card.pop { border:2px solid var(--blue); position:relative; }
+  .pop-tag { position:absolute; top:-12px; right:16px; background:var(--blue); color:#fff; font-size:11px; font-weight:800; padding:3px 10px; border-radius:99px; }
+  .amt { font-size:30px; font-weight:800; color:var(--navy); margin:8px 0 2px; }
+  .amt span { font-size:13px; font-weight:600; color:var(--muted); }
+  .sav { font-size:11.5px; color:var(--green); font-weight:700; min-height:18px; }
+  .ul { list-style:none; margin:12px 0 20px; font-size:13.5px; color:var(--text); }
+  .ul li { padding:5px 0; border-bottom:1px dashed #f1f5f9; }
+  .ul li::before { content:"✓ "; color:var(--green); font-weight:800; }
+  .addon-box { margin-top:26px; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:22px; }
+  .demo-box { background:#0f294a; color:#fff; border-radius:16px; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .cred { background:rgba(255,255,255,.1); padding:10px 16px; border-radius:8px; font-family:monospace; font-size:14px; color:#fde68a; margin-top:8px; display:inline-block; }
+  footer { background:#0f294a; color:#94a3b8; padding:32px 20px; text-align:center; font-size:13px; }
+  .mdl { position:fixed; inset:0; background:rgba(15,23,42,.65); display:none; align-items:center; justify-content:center; padding:16px; z-index:99; }
+  .mdl.open { display:flex; }
+  .mbody { background:#fff; width:100%; max-width:440px; border-radius:16px; padding:24px; }
+  .fg { margin-bottom:12px; }
+  .fg label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+  .fg input { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#" class="brand">
+      <svg width="36" height="36" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#0f294a"/>
+        <path d="M12 14V52H50Z" fill="#1e3a8a" stroke="#38bdf8" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M19 31V45H33Z" fill="#0f294a"/>
+        <rect x="33" y="10" width="21" height="26" rx="3.5" fill="#f59e0b" stroke="#0f294a" stroke-width="2"/>
+        <path d="M38 17H49M38 22H49" stroke="#0f294a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M39 28L42 31L49 25" stroke="#0f294a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <div>SmartJMR <small>by ScaleAxis</small></div>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.io" target="_blank" class="btn btn-out" style="padding:8px 14px">Live Demo</a>
+      <button class="btn" style="padding:8px 14px" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge">Built for Civil Construction &amp; Engineering Teams</div>
+    <h1>Joint Measurement Reports, Digitized &amp; Approved in Minutes</h1>
+    <p>Replace manual measurement books and scattered spreadsheets with instant field entries, deduction tracking, 3-tier digital sign-offs, and audit-ready A4 PDF &amp; Excel reports.</p>
+    <div class="hero-btns">
+      <button class="btn btn-amb" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial (10 JMRs)</button>
+      <a href="https://github.io" target="_blank" class="btn btn-out" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)">Launch Live Demo →</a>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="sec">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Everything Your Site &amp; Billing Teams Need</h2>
+      <p>Streamlined workflow from field measurement to RA bill submission</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ico">📐</div><h3>Smart Measurement &amp; Deductions</h3><p>Record Nos × L × B × H with automatic unit &amp; grade detection and itemized door, window, and cutout deductions.</p></div>
+      <div class="card"><div class="ico">✍️</div><h3>3-Tier Digital Sign-Offs</h3><p>Role-based approval workflow across Prepared By → Verified By → Approved By with instant push &amp; bell alerts.</p></div>
+      <div class="card"><div class="ico">🖨️</div><h3>A4 PDF &amp; Multi-Tab Excel</h3><p>Generate clean A4 Joint Measurement Reports with item-wise summaries and bordered multi-tab Excel sheets in one click.</p></div>
+      <div class="card"><div class="ico">📷</div><h3>Site Proof Photo Attachment</h3><p>Capture and attach compressed site verification photos directly inside each JMR record for complete transparency.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Revision &amp; RA Bill Tagging</h3><p>Track correction remarks, revision numbers (Rev-01, Rev-02), and filter approved JMRs by RA Bill tags.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>HO &amp; Site Admin Control</h3><p>Manage company-wide or site-specific projects and teams with personal security PIN protection for every user.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo-box">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:6px">Try the Interactive Sandbox Right Now</h3>
+        <p style="color:#cbd5e1;font-size:14px">Explore creating JMRs, testing deductions, signing, and exporting A4 PDFs using the demo login below:</p>
+        <div class="cred">Demo Login Email: demo@smartjmr.com</div>
+      </div>
+      <a href="https://github.io" target="_blank" class="btn btn-amb" style="padding:14px 24px;font-size:15px">Open Live Demo →</a>
+    </div>
+  </div>
+</section>
+<section id="pricing" class="sec" style="background:#fff;border-top:1px solid #e2e8f0">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Simple, Transparent Plans</h2>
+      <p>Company-wide project &amp; user pools — allocate your team flexibly across active sites</p>
+    </div>
+    <div class="tog-wrap">
+      <div class="tog">
+        <button id="bYr" class="act" onclick="setBill('yr')">Yearly Billing (2 Months Free)</button>
+        <button id="bMo" onclick="setBill('mo')">Monthly Billing</button>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="card price-card">
+        <div>
+          <h3>Free Trial</h3>
+          <div class="amt">₹0 <span>/ 10 JMRs</span></div>
+          <div class="sav">Instant 1-click activation</div>
+          <ul class="ul">
+            <li>Up to 10 JMR entries</li>
+            <li>1 Active Project • 3 Users</li>
+            <li>3-Tier Digital Sign-offs</li>
+            <li>A4 PDF &amp; Excel Export</li>
+          </ul>
+        </div>
+        <button class="btn btn-out" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial</button>
+      </div>
+      <div class="card price-card">
+        <div>
+          <h3>Basic Pack</h3>
+          <div class="amt" id="pBas">₹9,999 <span>/ yr</span></div>
+          <div class="sav" id="sBas">Save ₹1,989 vs monthly</div>
+          <ul class="ul">
+            <li>Up to 3 Active Projects</li>
+            <li>Up to 10 Team Users</li>
+            <li>Unlimited JMR entries</li>
+            <li>Deductions &amp; Photo Proof</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openPlan('Basic Pack')">Buy Basic Plan</button>
+      </div>
+      <div class="card price-card pop">
+        <div class="pop-tag">MOST POPULAR</div>
+        <div>
+          <h3>Pro Pack</h3>
+          <div class="amt" id="pPro">₹24,999 <span>/ yr</span></div>
+          <div class="sav" id="sPro">Save ₹4,989 vs monthly</div>
+          <ul class="ul">
+            <li>Up to 10 Active Projects</li>
+            <li>Up to 30 Team Users</li>
+            <li>Unlimited JMRs &amp; Bulk Export</li>
+            <li>RA Bill Tagging &amp; Site Admins</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openPlan('Pro Pack')">Buy Pro Plan</button>
+      </div>
+      <div class="card price-card">
+        <div>
+          <h3>Enterprise Pack</h3>
+          <div class="amt" id="pEnt">₹39,999 <span>/ yr</span></div>
+          <div class="sav" id="sEnt">Save ₹7,989 vs monthly</div>
+          <ul class="ul">
+            <li>Up to 25 Active Projects</li>
+            <li>Up to 75 Team Users</li>
+            <li>HO + Multi-Site Admin Control</li>
+            <li>Dedicated Account Manager</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="openPlan('Enterprise Pack')">Buy Enterprise</button>
+      </div>
+    </div>
+
+    <div class="addon-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+        <div style="max-width:740px">
+          <h4 style="color:var(--navy);font-size:16px;margin-bottom:4px">Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h4>
+          <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?</p>
+        </div>
+        <button class="btn btn-out" onclick="openOrd('Custom Enterprise Quote (25+ Projects)')">Request Custom Quote</button>
+      </div>
+      <p style="font-size:11.5px;color:#64748b;margin-top:10px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="color:#fff;font-weight:700;font-size:15px">SmartJMR by ScaleAxis</p>
+    <p style="margin-top:6px">Questions or custom onboarding? Contact: <a href="mailto:team.scaleaxis@gmail.com" style="color:#38bdf8">team.scaleaxis@gmail.com</a></p>
+    <p style="margin-top:12px;font-size:12px">© 2026 ScaleAxis. All rights reserved.</p>
+  </div>
+</footer>
+
+<div id="ordMdl" class="mdl">
+  <div class="mbody">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <h3 style="color:var(--navy)">Activate SmartJMR</h3>
+      <button onclick="clsOrd()" style="border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <form onsubmit="subOrd(event)">
+      <div class="fg"><label>Selected Plan</label><input id="oPlan" readonly style="background:#f1f5f9;font-weight:700" /></div>
+      <div class="fg"><label>Full Name *</label><input id="oName" required placeholder="Your full name" /></div>
+      <div class="fg"><label>Company / Organization Name *</label><input id="oComp" required placeholder="Company name" /></div>
+      <div class="fg"><label>Work Email *</label><input id="oMail" type="email" required placeholder="name@company.com" /></div>
+      <div class="fg"><label>Phone / WhatsApp Number *</label><input id="oPhone" required placeholder="+91 98XXXXXXXX" /></div>
+      <button id="subBtn" type="submit" class="btn" style="width:100%;margin-top:6px">Activate Now →</button>
+    </form>
+    <div id="okMsg" style="display:none;text-align:center;padding:12px 0">
+      <div style="font-size:36px">🎉</div>
+      <h4 style="color:var(--navy);margin:6px 0">Workspace Activated!</h4>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Your 10-JMR Free Trial workspace is ready. Sign in with your registered email and set your personal security PIN.</p>
+      <a href="https://github.io" class="btn" style="width:100%">Open SmartJMR App →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = "https://google.com";
+  let mode = 'yr';
+
+  function setBill(m) {
+    mode = m;
+    document.getElementById('bYr').className = m === 'yr' ? 'act' : '';
+    document.getElementById('bMo').className = m === 'mo' ? 'act' : '';
+    document.getElementById('pBas').innerHTML = m === 'yr' ? '₹9,999 <span>/ yr</span>' : '₹999 <span>/ mo</span>';
+    document.getElementById('sBas').innerText = m === 'yr' ? 'Save ₹1,989 vs monthly' : 'Billed monthly';
+    document.getElementById('pPro').innerHTML = m === 'yr' ? '₹24,999 <span>/ yr</span>' : '₹2,499 <span>/ mo</span>';
+    document.getElementById('sPro').innerText = m === 'yr' ? 'Save ₹4,989 vs monthly' : 'Billed monthly';
+    document.getElementById('pEnt').innerHTML = m === 'yr' ? '₹39,999 <span>/ yr</span>' : '₹3,999 <span>/ mo</span>';
+    document.getElementById('sEnt').innerText = m === 'yr' ? 'Save ₹7,989 vs monthly' : 'Billed monthly';
+    document.getElementById('addonTxt').innerHTML = m === 'yr'
+      ? 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?'
+      : 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹449/mo)</b>, <b>+1 Single User (₹129/mo)</b>, or <b>+5 Users Bundle (₹499/mo)</b> anytime. Need 25+ projects?';
+  }
+
+  function openPlan(name) {
+    const prices = {
+      'Basic Pack': mode === 'yr' ? '₹9,999/yr' : '₹999/mo',
+      'Pro Pack': mode === 'yr' ? '₹24,999/yr' : '₹2,499/mo',
+      'Enterprise Pack': mode === 'yr' ? '₹39,999/yr' : '₹3,999/mo'
+    };
+    openOrd(name + ' (' + prices[name] + ')');
+  }
+
+  function openOrd(plan) {
+    document.getElementById('oPlan').value = plan;
+    document.querySelector('#ordMdl form').style.display = 'block';
+    document.getElementById('okMsg').style.display = 'none';
+    document.getElementById('subBtn').disabled = false;
+    document.getElementById('subBtn').innerText = plan.includes('Trial') ? 'Create Instant Trial →' : 'Submit Request →';
+    document.getElementById('ordMdl').classList.add('open');
+  }
+
+  function clsOrd() { document.getElementById('ordMdl').classList.remove('open'); }
+
+  async function subOrd(e) {
+    e.preventDefault();
+    const btn = document.getElementById('subBtn');
+    btn.disabled = true;
+    btn.innerText = '⏳ Setting up workspace...';
+    const payload = {
+      action: 'autoRegisterCompany',
+      plan: document.getElementById('oPlan').value,
+      name: document.getElementById('oName').value.trim(),
+      company: document.getElementById('oComp').value.trim(),
+      email: document.getElementById('oMail').value.trim(),
+      phone: document.getElementById('oPhone').value.trim()
+    };
+    try {
+      const res = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })).json();
+      if (res.status === 'exists') {
+        alert(res.message);
+        clsOrd();
+        return;
+      }
+      if (payload.plan.includes('Trial') && res.status === 'success') {
+        document.querySelector('#ordMdl form').style.display = 'none';
+        document.getElementById('okMsg').style.display = 'block';
+        return;
+      }
+    } catch (err) {}
+    const subj = encodeURIComponent('SmartJMR Plan Request: ' + payload.plan + ' - ' + payload.company);
+    const body = encodeURIComponent('Plan: ' + payload.plan + '\nName: ' + payload.name + '\nCompany: ' + payload.company + '\nEmail: ' + payload.email + '\nPhone: ' + payload.phone);
+    window.location.href = 'mailto:team.scaleaxis@https://gmail.com' + subj + '&body=' + body;
+    clsOrd();
+  }
+</script>
+</body>
+</html>
