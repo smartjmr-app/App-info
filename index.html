@@ -76,10 +76,11 @@
       </svg>
       <div>SmartJMR <small>by ScaleAxis</small></div>
     </a>
-    <div class="nav-links">
+        <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="https://smartjmr-app.github.io/App-demo/" target="_blank" class="btn btn-out" style="padding:8px 14px">Live Demo</a>
+      <a href="https://github.io" class="btn btn-out" style="padding:8px 14px;border-color:#1e3a8a;color:#1e3a8a">Already Registered? Login</a>
       <button class="btn" style="padding:8px 14px" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial</button>
     </div>
   </div>
@@ -93,6 +94,7 @@
     <div class="hero-btns">
       <button class="btn btn-amb" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial (10 JMRs)</button>
       <a href="https://smartjmr-app.github.io/App-demo/" target="_blank" class="btn btn-out" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)">Launch Live Demo →</a>
+      <a href="https://github.io" class="btn btn-out" style="background:#fff;color:#0f294a;border-color:#fff">Already Registered? Login →</a>
     </div>
   </div>
 </section>
@@ -198,14 +200,22 @@
       </div>
     </div>
 
-    <div class="addon-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-        <div style="max-width:740px">
-          <h4 style="color:var(--navy);font-size:16px;margin-bottom:4px">Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h4>
-          <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?</p>
-        </div>
-        <button class="btn btn-out" onclick="openOrd('Custom Enterprise Quote (25+ Projects)')">Request Custom Quote</button>
+        <div class="addon-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h3 style="font-size:17px;color:var(--navy);margin-bottom:4px">Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h3>
+        <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?</p>
+        <div style="font-size:11.5px;color:#64748b;margin-top:6px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</div>
       </div>
+      <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+        <select id="addonSel" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;color:var(--navy);background:#fff">
+          <option value="Add-On: +1 Extra Project">Add-On: +1 Extra Project</option>
+          <option value="Add-On: +1 Single User">Add-On: +1 Single User</option>
+          <option value="Add-On: +5 Users Bundle">Add-On: +5 Users Bundle</option>
+          <option value="Enterprise Custom Quote (25+ Projects)">Custom Quote (25+ Projects)</option>
+        </select>
+        <button class="btn" style="padding:9px 14px;font-size:13px" onclick="openOrd(document.getElementById('addonSel').value)">Request Add-On / Quote →</button>
+      </div>
+    </div>
       <p style="font-size:11.5px;color:#64748b;margin-top:10px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</p>
     </div>
   </div>
@@ -219,7 +229,7 @@
   </div>
 </footer>
 
-<div id="ordMdl" class="mdl">
+<div id="ordMdl" class="mdl" onclick="if(event.target===this)clsOrd()">
   <div class="mbody">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <h3 style="color:var(--navy)">Activate SmartJMR</h3>
@@ -232,6 +242,7 @@
       <div class="fg"><label>Work Email *</label><input id="oMail" type="email" required placeholder="name@company.com" /></div>
       <div class="fg"><label>Phone / WhatsApp Number *</label><input id="oPhone" required placeholder="+91 98XXXXXXXX" /></div>
       <button id="subBtn" type="submit" class="btn" style="width:100%;margin-top:6px">Activate Now →</button>
+      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn btn-out" style="display:block;width:100%;text-align:center;margin-top:10px">Already Registered? Login →</a>
     </form>
     <div id="okMsg" style="display:none;text-align:center;padding:12px 0">
       <div style="font-size:36px">🎉</div>
@@ -281,7 +292,7 @@
 
   function clsOrd() { document.getElementById('ordMdl').classList.remove('open'); }
 
-    async function subOrd(e) {
+  async function subOrd(e) {
     e.preventDefault();
     const btn = document.getElementById('subBtn');
     const isTrial = document.getElementById('oPlan').value.toLowerCase().includes('trial');
@@ -300,7 +311,7 @@
       const res = await raw.json();
       if (res.status === 'exists') {
         alert(res.message);
-        clsOrd();
+        window.location.href = 'https://smartjmr-app.github.io/smartjmr-app/';
         return;
       }
       if (isTrial && res.status === 'success') {
