@@ -237,13 +237,13 @@
       <div style="font-size:36px">🎉</div>
       <h4 style="color:var(--navy);margin:6px 0">Workspace Activated!</h4>
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Your 10-JMR Free Trial workspace is ready. Sign in with your registered email and set your personal security PIN.</p>
-      <a href="https://smartjmr-app.github.io/App-demo/" class="btn" style="width:100%">Open SmartJMR App →</a>
+      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn" style="width:100%">Open SmartJMR App →</a>
     </div>
   </div>
 </div>
 
 <script>
-  const API_URL = "https://google.com";
+  const API_URL = "https://script.google.com/macros/s/AKfycbx-5_66PFj38GCqNCGqEo7NAjsbxc-TVr9J6W4SVMhRK3bq92sogY_LcAtN0_as98s/exec";
   let mode = 'yr';
 
   function setBill(m) {
@@ -281,9 +281,10 @@
 
   function clsOrd() { document.getElementById('ordMdl').classList.remove('open'); }
 
-  async function subOrd(e) {
+    async function subOrd(e) {
     e.preventDefault();
     const btn = document.getElementById('subBtn');
+    const isTrial = document.getElementById('oPlan').value.toLowerCase().includes('trial');
     btn.disabled = true;
     btn.innerText = '⏳ Setting up workspace...';
     const payload = {
@@ -295,18 +296,32 @@
       phone: document.getElementById('oPhone').value.trim()
     };
     try {
-      const res = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) })).json();
+      const raw = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const res = await raw.json();
       if (res.status === 'exists') {
         alert(res.message);
         clsOrd();
         return;
       }
-      if (payload.plan.includes('Trial') && res.status === 'success') {
+      if (isTrial && res.status === 'success') {
         document.querySelector('#ordMdl form').style.display = 'none';
         document.getElementById('okMsg').style.display = 'block';
         return;
       }
-    } catch (err) {}
+      if (isTrial) {
+        alert('Setup error: ' + (res.message || 'Please check Apps Script deployment.'));
+        btn.disabled = false;
+        btn.innerText = 'Create Instant Trial →';
+        return;
+      }
+    } catch (err) {
+      if (isTrial) {
+        alert('Connection error: ' + err.message);
+        btn.disabled = false;
+        btn.innerText = 'Create Instant Trial →';
+        return;
+      }
+    }
     const subj = encodeURIComponent('SmartJMR Plan Request: ' + payload.plan + ' - ' + payload.company);
     const body = encodeURIComponent('Plan: ' + payload.plan + '\nName: ' + payload.name + '\nCompany: ' + payload.company + '\nEmail: ' + payload.email + '\nPhone: ' + payload.phone);
     window.location.href = 'mailto:team.scaleaxis@https://gmail.com' + subj + '&body=' + body;
