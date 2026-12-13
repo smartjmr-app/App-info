@@ -128,82 +128,74 @@
     </div>
   </div>
 </section>
-<section id="pricing" class="sec" style="background:#fff;border-top:1px solid #e2e8f0">
+
+<section id="pricing" class="sec" style="background:#fff">
   <div class="wrap">
     <div class="sec-title">
-      <h2>Simple, Transparent Plans</h2>
-      <p>Company-wide project &amp; user pools — allocate your team flexibly across active sites</p>
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Eliminate manual MB errors and billing delays—SmartJMR delivers immediate cost savings from your very first RA bill.</p>
     </div>
     <div class="tog-wrap">
       <div class="tog">
-        <button id="bYr" class="act" onclick="setBill('yr')">Yearly Billing (2 Months Free)</button>
+        <button id="bYr" class="act" onclick="setBill('yr')">Yearly Billing (Save 17%)</button>
         <button id="bMo" onclick="setBill('mo')">Monthly Billing</button>
       </div>
     </div>
-    <div class="grid4">
-      <div class="card price-card">
-        <div>
-          <h3>Free Trial</h3>
-          <div class="amt">₹0 <span>/ 10 JMRs</span></div>
-          <div class="sav">Instant 1-click activation</div>
-          <ul class="ul">
-            <li>Up to 10 JMR entries</li>
-            <li>1 Active Project • 3 Users</li>
-            <li>3-Tier Digital Sign-offs</li>
-            <li>A4 PDF &amp; Excel Export</li>
-          </ul>
-        </div>
-        <button class="btn btn-out" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial</button>
-      </div>
+    <div class="grid3">
       <div class="card price-card">
         <div>
           <h3>Basic Pack</h3>
-          <div class="amt" id="pBas">₹9,999 <span>/ yr</span></div>
-          <div class="sav" id="sBas">Save ₹1,989 vs monthly</div>
+          <div id="pBas" class="amt">₹9,999 <span>/ yr</span></div>
+          <div id="sBas" class="sav">Save ₹1,989 vs monthly</div>
           <ul class="ul">
             <li>Up to 3 Active Projects</li>
             <li>Up to 10 Team Users</li>
-            <li>Unlimited JMR entries</li>
-            <li>Deductions &amp; Photo Proof</li>
+            <li>Unlimited JMRs, PDFs &amp; Excel Exports</li>
+            <li>3-Tier Digital Sign-Off Workflow</li>
+            <li>Site Proof Photo &amp; Deduction Tracking</li>
           </ul>
         </div>
-        <button class="btn" onclick="openPlan('Basic Pack')">Buy Basic Plan</button>
+        <button class="btn btn-out" onclick="openPlan('Basic Pack')">Get Started →</button>
       </div>
+
       <div class="card price-card pop">
-        <div class="pop-tag">MOST POPULAR</div>
+        <span class="pop-tag">MOST POPULAR</span>
         <div>
           <h3>Pro Pack</h3>
-          <div class="amt" id="pPro">₹24,999 <span>/ yr</span></div>
-          <div class="sav" id="sPro">Save ₹4,989 vs monthly</div>
+          <div id="pPro" class="amt">₹24,999 <span>/ yr</span></div>
+          <div id="sPro" class="sav">Save ₹4,989 vs monthly</div>
           <ul class="ul">
             <li>Up to 10 Active Projects</li>
             <li>Up to 30 Team Users</li>
-            <li>Unlimited JMRs &amp; Bulk Export</li>
-            <li>RA Bill Tagging &amp; Site Admins</li>
+            <li>Unlimited JMRs, PDFs &amp; Excel Exports</li>
+            <li>HO Admin &amp; Site Admin Hierarchy</li>
+            <li>Priority WhatsApp &amp; Email Support</li>
           </ul>
         </div>
-        <button class="btn" onclick="openPlan('Pro Pack')">Buy Pro Plan</button>
+        <button class="btn" onclick="openPlan('Pro Pack')">Choose Pro Pack →</button>
       </div>
+
       <div class="card price-card">
         <div>
           <h3>Enterprise Pack</h3>
-          <div class="amt" id="pEnt">₹39,999 <span>/ yr</span></div>
-          <div class="sav" id="sEnt">Save ₹7,989 vs monthly</div>
+          <div id="pEnt" class="amt">₹39,999 <span>/ yr</span></div>
+          <div id="sEnt" class="sav">Save ₹7,989 vs monthly</div>
           <ul class="ul">
-            <li>Up to 25 Active Projects</li>
-            <li>Up to 75 Team Users</li>
-            <li>HO + Multi-Site Admin Control</li>
-            <li>Dedicated Account Manager</li>
+            <li>Up to 20 Active Projects</li>
+            <li>Up to 60 Team Users</li>
+            <li>Unlimited JMRs, PDFs &amp; Excel Exports</li>
+            <li>Company-Wide User &amp; Project Pools</li>
+            <li>Dedicated Onboarding &amp; Custom Setup</li>
           </ul>
         </div>
-        <button class="btn" onclick="openPlan('Enterprise Pack')">Buy Enterprise</button>
+        <button class="btn btn-out" onclick="openPlan('Enterprise Pack')">Choose Enterprise →</button>
       </div>
     </div>
 
-        <div class="addon-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <div class="addon-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
         <h3 style="font-size:17px;color:var(--navy);margin-bottom:4px">Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h3>
-        <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?</p>
+        <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 20+ projects?</p>
         <div style="font-size:11.5px;color:#64748b;margin-top:6px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
@@ -211,12 +203,10 @@
           <option value="Add-On: +1 Extra Project">Add-On: +1 Extra Project</option>
           <option value="Add-On: +1 Single User">Add-On: +1 Single User</option>
           <option value="Add-On: +5 Users Bundle">Add-On: +5 Users Bundle</option>
-          <option value="Enterprise Custom Quote (25+ Projects)">Custom Quote (25+ Projects)</option>
+          <option value="Enterprise Custom Quote (20+ Projects)">Custom Quote (20+ Projects)</option>
         </select>
         <button class="btn" style="padding:9px 14px;font-size:13px" onclick="openOrd(document.getElementById('addonSel').value)">Request Add-On / Quote →</button>
       </div>
-    </div>
-      <p style="font-size:11.5px;color:#64748b;margin-top:10px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</p>
     </div>
   </div>
 </section>
@@ -268,8 +258,8 @@
     document.getElementById('pEnt').innerHTML = m === 'yr' ? '₹39,999 <span>/ yr</span>' : '₹3,999 <span>/ mo</span>';
     document.getElementById('sEnt').innerText = m === 'yr' ? 'Save ₹7,989 vs monthly' : 'Billed monthly';
     document.getElementById('addonTxt').innerHTML = m === 'yr'
-      ? 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?'
-      : 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹449/mo)</b>, <b>+1 Single User (₹129/mo)</b>, or <b>+5 Users Bundle (₹499/mo)</b> anytime. Need 25+ projects?';
+      ? 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 20+ projects?'
+      : 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹449/mo)</b>, <b>+1 Single User (₹129/mo)</b>, or <b>+5 Users Bundle (₹499/mo)</b> anytime. Need 20+ projects?';
   }
 
   function openPlan(name) {
