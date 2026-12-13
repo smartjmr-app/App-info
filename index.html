@@ -80,7 +80,7 @@
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="https://smartjmr-app.github.io/App-demo/" target="_blank" class="btn btn-out" style="padding:8px 14px">Live Demo</a>
-      <a href="https://github.io" class="btn btn-out" style="padding:8px 14px;border-color:#1e3a8a;color:#1e3a8a">Already Registered? Login</a>
+      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn btn-out" style="padding:8px 14px;border-color:#1e3a8a;color:#1e3a8a">Already Registered? Login</a>
       <button class="btn" style="padding:8px 14px" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial</button>
     </div>
   </div>
@@ -94,7 +94,7 @@
     <div class="hero-btns">
       <button class="btn btn-amb" onclick="openOrd('Free Trial (10 JMRs)')">Start Free Trial (10 JMRs)</button>
       <a href="https://smartjmr-app.github.io/App-demo/" target="_blank" class="btn btn-out" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)">Launch Live Demo →</a>
-      <a href="https://github.io" class="btn btn-out" style="background:#fff;color:#0f294a;border-color:#fff">Already Registered? Login →</a>
+      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn btn-out" style="background:#fff;color:#0f294a;border-color:#fff">Already Registered? Login →</a>
     </div>
   </div>
 </section>
@@ -311,7 +311,7 @@
       const res = await raw.json();
       if (res.status === 'exists') {
         alert(res.message);
-        window.location.href = 'https://github.io';
+        window.location.href = 'https://smartjmr-app.github.io/smartjmr-app/';
         return;
       }
       if (isTrial && res.status === 'success') {
