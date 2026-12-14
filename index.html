@@ -231,6 +231,49 @@
     <p style="margin-top:6px">Questions or custom onboarding? Contact: <a href="mailto:team.scaleaxis@gmail.com" style="color:#38bdf8">team.scaleaxis@gmail.com</a></p>
     <p style="margin-top:12px;font-size:12px">© 2026 ScaleAxis. All rights reserved.</p>
   </div>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:12px">
+  <a href="javascript:void(0)" onclick="openPol('terms')" style="color:#cbd5e1;text-decoration:underline">Terms &amp; Conditions</a>
+  <a href="javascript:void(0)" onclick="openPol('privacy')" style="color:#cbd5e1;text-decoration:underline">Privacy Policy</a>
+  <a href="javascript:void(0)" onclick="openPol('refund')" style="color:#cbd5e1;text-decoration:underline">Refund &amp; Cancellation</a>
+  <a href="javascript:void(0)" onclick="openPol('contact')" style="color:#cbd5e1;text-decoration:underline">Contact Us</a>
+</div>
+
+<div id="polMdl" style="display:none;position:fixed;inset:0;background:rgba(15,41,74,.65);z-index:9999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:#fff;color:#1e293b;max-width:540px;width:100%;max-height:80vh;overflow-y:auto;border-radius:14px;padding:20px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.25)">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px">
+      <h3 id="polTitle" style="margin:0;color:#0f294a;font-size:17px"></h3>
+      <button type="button" onclick="document.getElementById('polMdl').style.display='none'" style="border:none;background:none;font-size:20px;cursor:pointer;color:#64748b">✕</button>
+    </div>
+    <div id="polBody" style="font-size:13px;line-height:1.65;color:#334155"></div>
+  </div>
+</div>
+
+<script>
+const POL_DATA = {
+  terms: {
+    t: 'Terms & Conditions',
+    b: '<p>Welcome to <b>SmartJMR by ScaleAxis</b>. By accessing or subscribing to our cloud-based Joint Measurement Report (JMR) software, you agree to comply with these terms.</p><p><b>1. License & Usage:</b> Each subscription grants your organization a non-transferable license based on your active project and signing-user quota.</p><p><b>2. Account Security:</b> Admins and team members are responsible for safeguarding their login email and personal PIN.</p><p><b>3. Service Availability:</b> ScaleAxis strives for 99.9% uptime and regular backups of your measurement records.</p>'
+  },
+  privacy: {
+    t: 'Privacy Policy',
+    b: '<p>At <b>ScaleAxis</b>, we respect your company data privacy. All project records, BOQ measurements, and user details remain strictly confidential and belong solely to your organization.</p><p><b>Data Collection:</b> We collect only necessary workspace information (company name, admin email, and team member emails) to provide authentication, notifications, and billing support.</p><p><b>No Data Sharing:</b> We never sell, rent, or share your construction measurement data with any third party.</p>'
+  },
+  refund: {
+    t: 'Refund & Cancellation Policy',
+    b: '<p><b>14-Day Free Trial:</b> SmartJMR offers a 14-day Free Trial (up to 10 JMRs) so your team can thoroughly evaluate all features before purchasing a paid subscription.</p><p><b>No Refund on Activated Annual Plans:</b> Once an annual plan or add-on pack is activated, payments are non-refundable.</p><p><b>Cancellation:</b> You may choose not to renew your subscription at the end of your billing cycle with zero cancellation fees.</p>'
+  },
+  contact: {
+    t: 'Contact Us',
+    b: '<p><b>Business Name:</b> ScaleAxis (SmartJMR)</p><p><b>Location:</b> Kolhapur, Maharashtra, India</p><p><b>Support Email:</b> team.scaleaxis@gmail.com</p><p><b>Support Hours:</b> Monday to Saturday, 10:00 AM – 6:30 PM IST</p><p>For onboarding assistance, enterprise inquiries, or billing support, please reach out via email and our team will respond within 24 business hours.</p>'
+  }
+};
+function openPol(k) {
+  document.getElementById('polTitle').innerText = POL_DATA[k].t;
+  document.getElementById('polBody').innerHTML = POL_DATA[k].b;
+  document.getElementById('polMdl').style.display = 'flex';
+}
+</script>
+
 </footer>
 
 <div id="ordMdl" class="mdl" onclick="if(event.target===this)clsOrd()">
