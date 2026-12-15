@@ -206,186 +206,359 @@
         <button class="btn btn-out" onclick="openPlan('Enterprise Pack')">Buy Plan →</button>
       </div>
     </div>
-
-    <div class="addon-box" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-      <div style="flex:1;min-width:260px">
-        <h3 style="font-size:17px;color:var(--navy);margin-bottom:4px">Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h3>
-        <p id="addonTxt" style="font-size:13.5px;color:var(--muted)">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 20+ projects?</p>
-        <div style="font-size:11.5px;color:#64748b;margin-top:6px">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
-        <select id="addonSel" style="padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;font-weight:600;color:var(--navy);background:#fff">
-          <option value="Add-On: +1 Extra Project">Add-On: +1 Extra Project</option>
-          <option value="Add-On: +1 Single User">Add-On: +1 Single User</option>
-          <option value="Add-On: +5 Users Bundle">Add-On: +5 Users Bundle</option>
-          <option value="Enterprise Custom Quote (20+ Projects)">Custom Quote (20+ Projects)</option>
-        </select>
-        <button class="btn" style="padding:9px 14px;font-size:13px" onclick="openOrd(document.getElementById('addonSel').value)">Request Add-On / Quote →</button>
-      </div>
+  <!-- ADD-ONS -->
+  <div class="addon-box">
+    <div>
+      <h4>Flexible Add-On Top-Ups &amp; Large Enterprise Scale</h4>
+      <p id="addonDesc">Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, <b>+5 Users Bundle (₹4,999/yr)</b>, or <b>Custom Company Logo (₹1,999/yr)</b> anytime.</p>
+      <div class="addon-note">*Company-wide user &amp; project pools can be distributed freely across your sites. Taxes extra as applicable.</div>
     </div>
-  </div>
-</section>
-<footer>
-  <div class="wrap">
-    <p style="color:#fff;font-weight:700;font-size:15px">SmartJMR by ScaleAxis</p>
-    <p style="margin-top:6px">Questions or custom onboarding? Contact: <a href="mailto:team.scaleaxis@gmail.com" style="color:#38bdf8">team.scaleaxis@gmail.com</a></p>
-    <p style="margin-top:12px;font-size:12px">© 2026 ScaleAxis. All rights reserved.</p>
-  </div>
-<div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:12px">
-  <a href="javascript:void(0)" onclick="openPol('terms')" style="color:#cbd5e1;text-decoration:underline">Terms &amp; Conditions</a>
-  <a href="javascript:void(0)" onclick="openPol('privacy')" style="color:#cbd5e1;text-decoration:underline">Privacy Policy</a>
-  <a href="javascript:void(0)" onclick="openPol('refund')" style="color:#cbd5e1;text-decoration:underline">Refund &amp; Cancellation</a>
-  <a href="javascript:void(0)" onclick="openPol('contact')" style="color:#cbd5e1;text-decoration:underline">Contact Us</a>
-</div>
-
-<div id="polMdl" style="display:none;position:fixed;inset:0;background:rgba(15,41,74,.65);z-index:9999;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
-  <div style="background:#fff;color:#1e293b;max-width:540px;width:100%;max-height:80vh;overflow-y:auto;border-radius:14px;padding:20px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.25)">
-    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px">
-      <h3 id="polTitle" style="margin:0;color:#0f294a;font-size:17px"></h3>
-      <button type="button" onclick="document.getElementById('polMdl').style.display='none'" style="border:none;background:none;font-size:20px;cursor:pointer;color:#64748b">✕</button>
+    <div class="addon-act">
+      <select id="addonSel" class="addon-sel" aria-label="Select Add-On Pack">
+        <option value="Add-On: +1 Extra Project">Add-On: +1 Extra Project (₹4,499/yr)</option>
+        <option value="Add-On: +1 Single User">Add-On: +1 Single User (₹1,299/yr)</option>
+        <option value="Add-On: +5 Users Bundle">Add-On: +5 Users Bundle (₹4,999/yr)</option>
+        <option value="Add-On: Custom Company Logo">Add-On: Custom Company Logo (₹1,999/yr)</option>
+      </select>
+      <button class="btn-addon" onclick="openAddonModal()">Request Add-On / Quote &rarr;</button>
     </div>
-    <div id="polBody" style="font-size:13px;line-height:1.65;color:#334155"></div>
   </div>
 </div>
 
-<script>
-const POL_DATA = {
-  terms: {
-    t: 'Terms & Conditions',
-    b: '<p>Welcome to <b>SmartJMR by ScaleAxis</b>. By accessing or subscribing to our cloud-based Joint Measurement Report (JMR) software, you agree to comply with these terms.</p><p><b>1. License & Usage:</b> Each subscription grants your organization a non-transferable license based on your active project and signing-user quota.</p><p><b>2. Account Security:</b> Admins and team members are responsible for safeguarding their login email and personal PIN.</p><p><b>3. Service Availability:</b> ScaleAxis strives for 99.9% uptime and regular backups of your measurement records.</p>'
-  },
-  privacy: {
-    t: 'Privacy Policy',
-    b: '<p>At <b>ScaleAxis</b>, we respect your company data privacy. All project records, BOQ measurements, and user details remain strictly confidential and belong solely to your organization.</p><p><b>Data Collection:</b> We collect only necessary workspace information (company name, admin email, and team member emails) to provide authentication, notifications, and billing support.</p><p><b>No Data Sharing:</b> We never sell, rent, or share your construction measurement data with any third party.</p>'
-  },
-  refund: {
-    t: 'Refund & Cancellation Policy',
-    b: '<p><b>14-Day Free Trial:</b> SmartJMR offers a 14-day Free Trial (up to 10 JMRs) so your team can thoroughly evaluate all features before purchasing a paid subscription.</p><p><b>No Refund on Activated Annual Plans:</b> Once an annual plan or add-on pack is activated, payments are non-refundable.</p><p><b>Cancellation:</b> You may choose not to renew your subscription at the end of your billing cycle with zero cancellation fees.</p>'
-  },
-  contact: {
-    t: 'Contact Us',
-    b: '<p><b>Business Name:</b> ScaleAxis (SmartJMR)</p><p><b>Location:</b> Kolhapur, Maharashtra, India</p><p><b>Support Email:</b> team.scaleaxis@gmail.com</p><p><b>Support Hours:</b> Monday to Saturday, 10:00 AM – 6:30 PM IST</p><p>For onboarding assistance, enterprise inquiries, or billing support, please reach out via email and our team will respond within 24 business hours.</p>'
-  }
-};
-function openPol(k) {
-  document.getElementById('polTitle').innerText = POL_DATA[k].t;
-  document.getElementById('polBody').innerHTML = POL_DATA[k].b;
-  document.getElementById('polMdl').style.display = 'flex';
-}
-</script>
-
+<!-- FOOTER -->
+<footer class="ftr">
+  <div><b>SmartJMR by ScaleAxis</b></div>
+  <div style="margin-top:4px">Questions or custom onboarding? Contact: <a href="mailto:team.scaleaxis@gmail.com">team.scaleaxis@gmail.com</a></div>
+  <div style="margin-top:8px;font-size:11px;opacity:.75">&copy; 2026 ScaleAxis. All rights reserved.</div>
+  <div class="ftr-links">
+    <a onclick="openLegal('terms')">Terms &amp; Conditions</a>
+    <a onclick="openLegal('privacy')">Privacy Policy</a>
+    <a onclick="openLegal('refund')">Refund &amp; Cancellation</a>
+    <a onclick="openLegal('contact')">Contact Us</a>
+  </div>
 </footer>
 
-<div id="ordMdl" class="mdl" onclick="if(event.target===this)clsOrd()">
-  <div class="mbody">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="color:var(--navy)">Activate SmartJMR</h3>
-      <button onclick="clsOrd()" style="border:none;background:none;font-size:20px;cursor:pointer">✕</button>
+<!-- LEGAL / POLICY MODAL -->
+<div class="modal-bg" id="legalMdl" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-width:600px">
+    <div class="m-hdr">
+      <h3 id="lTitle">Policy</h3>
+      <button class="m-cls" onclick="document.getElementById('legalMdl').classList.remove('open')">&times;</button>
     </div>
-    <form onsubmit="subOrd(event)">
-      <div class="fg"><label>Selected Plan</label><input id="oPlan" readonly style="background:#f1f5f9;font-weight:700" /></div>
-      <div class="fg"><label>Full Name *</label><input id="oName" required placeholder="Your full name" /></div>
-      <div class="fg"><label>Company / Organization Name *</label><input id="oComp" required placeholder="Company name" /></div>
-      <div class="fg"><label>Work Email *</label><input id="oMail" type="email" required placeholder="name@company.com" /></div>
-      <div class="fg"><label>Phone / WhatsApp Number *</label><input id="oPhone" required placeholder="+91 98XXXXXXXX" /></div>
-      <button id="subBtn" type="submit" class="btn" style="width:100%;margin-top:6px">Activate Now →</button>
-      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn btn-out" style="display:block;width:100%;text-align:center;margin-top:10px">Already Registered? Login →</a>
-    </form>
-    <div id="okMsg" style="display:none;text-align:center;padding:12px 0">
-      <div style="font-size:36px">🎉</div>
-      <h4 style="color:var(--navy);margin:6px 0">Workspace Activated!</h4>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Your 10-JMR Free Trial workspace is ready. Sign in with your registered email and set your personal security PIN.</p>
-      <a href="https://smartjmr-app.github.io/smartjmr-app/" class="btn" style="width:100%">Open SmartJMR App →</a>
-<a href="https://wa.me" target="_blank" class="btn btn-out" style="display:block;width:100%;margin-top:8px;border-color:#059669;color:#059669">📤 Share App Link on WhatsApp</a>
-    </div>
+    <div id="lBody" class="legal-body"></div>
   </div>
 </div>
 
+<!-- ORDER / TRIAL MODAL WITH SMART ADD-ON CART -->
+<div class="modal-bg" id="ordMdl">
+  <div class="modal">
+    <div class="m-hdr">
+      <h3 id="mTitle">Start 14-Day Free Trial</h3>
+      <button class="m-cls" onclick="closeModal()">&times;</button>
+    </div>
+
+    <div id="mStep1">
+      <div class="fg">
+        <label>Selected Plan *</label>
+        <input type="text" id="fPlan" readonly style="background:#f1f5f9;font-weight:700;color:#0f294a"/>
+      </div>
+
+      <!-- SMART ADD-ON CHECKBOXES (Auto-calculates exact total) -->
+      <div id="addonCartBox" style="display:none;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:12px">
+        <div style="font-size:12px;font-weight:800;color:#0f294a;margin-bottom:6px">⚡ Optional Add-Ons (Auto-calculates total):</div>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:4px 0;cursor:pointer">
+          <span><input type="checkbox" id="chkAoProj" onchange="recalcOrderTotal()" style="width:auto;margin-right:6px"/> +1 Extra Project</span>
+          <b id="lblAoProj" style="color:#0f294a">+₹4,499</b>
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:4px 0;cursor:pointer">
+          <span><input type="checkbox" id="chkAoUser1" onchange="recalcOrderTotal()" style="width:auto;margin-right:6px"/> +1 Single User</span>
+          <b id="lblAoUser1" style="color:#0f294a">+₹1,299</b>
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:4px 0;cursor:pointer">
+          <span><input type="checkbox" id="chkAoUser5" onchange="recalcOrderTotal()" style="width:auto;margin-right:6px"/> +5 Users Bundle</span>
+          <b id="lblAoUser5" style="color:#0f294a">+₹4,999</b>
+        </label>
+        <label id="rowAoLogo" style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:4px 0;cursor:pointer">
+          <span><input type="checkbox" id="chkAoLogo" onchange="recalcOrderTotal()" style="width:auto;margin-right:6px"/> 🖼️ Custom Company Logo</span>
+          <b id="lblAoLogo" style="color:#0f294a">+₹1,999</b>
+        </label>
+        <div id="rowLogoFree" style="display:none;font-size:11.5px;font-weight:700;color:#15803d;padding-top:4px">
+          ✓ Custom Company Logo Included Free in this plan!
+        </div>
+        <div style="border-top:1px dashed #94a3b8;margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12.5px;font-weight:700;color:#334155">Total Payable Amount:</span>
+          <span id="ordTotalTxt" style="font-size:16px;font-weight:900;color:#0f294a">₹9,999/yr</span>
+        </div>
+      </div>
+
+      <div class="fg" id="fgComp">
+        <label>Company / Builder Name *</label>
+        <input type="text" id="fComp" placeholder="e.g. Skyline Infra Developers"/>
+      </div>
+      <div class="fg" id="fgName">
+        <label>Your Full Name *</label>
+        <input type="text" id="fName" placeholder="e.g. Rajesh Kulkarni"/>
+      </div>
+      <div class="fg">
+        <label>Work Email ID * (Used for Login &amp; Plan Linking)</label>
+        <input type="email" id="fEmail" placeholder="e.g. rajesh@company.com"/>
+      </div>
+      <div class="fg" id="fgPhone">
+        <label>WhatsApp / Mobile Number *</label>
+        <input type="tel" id="fPhone" placeholder="e.g. +91 98220 XXXXX"/>
+      </div>
+      <button class="btn-sub" id="mSubBtn" onclick="submitOrder()">Activate 14-Day Free Trial &rarr;</button>
+      <div class="note" id="mNote">Instant workspace creation. Zero setup fee.</div>
+    </div>
+
+    <div class="success-box" id="mStep2">
+      <div style="font-size:40px;margin-bottom:8px">&#127881;</div>
+      <h4 id="sTitle" style="font-size:18px;font-weight:800;color:#16a34a;margin-bottom:6px">Workspace Activated!</h4>
+      <p id="sDesc" style="font-size:13.5px;color:#334155;line-height:1.55;margin-bottom:14px"></p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:left;font-size:13px;margin-bottom:14px">
+        <div><b>App URL:</b> <span style="color:#0f294a">smartjmr-app.github.io/smartjmr-app</span></div>
+        <div><b>Login Email:</b> <span id="sMail" style="font-weight:700"></span></div>
+        <div><b>Password:</b> Sent to your email above (Check Inbox / Spam)</div>
+      </div>
+      <button class="btn-sub" onclick="window.open('https://smartjmr-app.github.io/smartjmr-app')">Open SmartJMR App Now &rarr;</button>
+    </div>
+  </div>
+</div>
 <script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbx-5_66PFj38GCqNCGqEo7NAjsbxc-TVr9J6W4SVMhRK3bq92sogY_LcAtN0_as98s/exec";
-  let mode = 'yr';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbx-5_66PFj38GCqNCGqEo7NAjsbxc-TVr9J6W4SVMhRK3bq92sogY_LcAtN0_as98s/exec';
+  let billing = 'yearly';
+  let currentBasePlan = '';
+  let currentBasePrice = 0;
 
-  function setBill(m) {
-    mode = m;
-    document.getElementById('bYr').className = m === 'yr' ? 'act' : '';
-    document.getElementById('bMo').className = m === 'mo' ? 'act' : '';
-    document.getElementById('pBas').innerHTML = m === 'yr' ? '₹9,999 <span>/ yr</span>' : '₹999 <span>/ mo</span>';
-    document.getElementById('sBas').innerText = m === 'yr' ? 'Save ₹1,989 vs monthly' : 'Billed monthly';
-    document.getElementById('pPro').innerHTML = m === 'yr' ? '₹24,999 <span>/ yr</span>' : '₹2,499 <span>/ mo</span>';
-    document.getElementById('sPro').innerText = m === 'yr' ? 'Save ₹4,989 vs monthly' : 'Billed monthly';
-    document.getElementById('pEnt').innerHTML = m === 'yr' ? '₹39,999 <span>/ yr</span>' : '₹3,999 <span>/ mo</span>';
-    document.getElementById('sEnt').innerText = m === 'yr' ? 'Save ₹7,989 vs monthly' : 'Billed monthly';
-    document.getElementById('addonTxt').innerHTML = m === 'yr'
-      ? 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹4,499/yr)</b>, <b>+1 Single User (₹1,299/yr)</b>, or <b>+5 Users Bundle (₹4,999/yr)</b> anytime. Need 25+ projects?'
-      : 'Need slightly more capacity on any paid plan? Add <b>+1 Extra Project (₹449/mo)</b>, <b>+1 Single User (₹129/mo)</b>, or <b>+5 Users Bundle (₹499/mo)</b> anytime. Need 25+ projects?';
+  function setBill(mode) {
+    billing = mode;
+    document.getElementById('bYr').classList.toggle('active', mode === 'yearly');
+    document.getElementById('bMo').classList.toggle('active', mode === 'monthly');
+    const sel = document.getElementById('addonSel');
+
+    if (mode === 'yearly') {
+      document.getElementById('pBasic').innerHTML = '₹9,999 <span>/ yr</span>';
+      document.getElementById('sBasic').innerText = 'Save ₹1,989 vs monthly';
+      document.getElementById('pPro').innerHTML = '₹24,999 <span>/ yr</span>';
+      document.getElementById('sPro').innerText = 'Save ₹4,989 vs monthly';
+      document.getElementById('pEnt').innerHTML = '₹39,999 <span>/ yr</span>';
+      document.getElementById('sEnt').innerText = 'Save ₹7,989 vs monthly';
+      document.getElementById('addonDesc').innerHTML =
+        'Need slightly more capacity? Add <b>+1 Extra Project (₹4,499/yr)</b>, ' +
+        '<b>+1 Single User (₹1,299/yr)</b>, <b>+5 Users Bundle (₹4,999/yr)</b>, ' +
+        'or <b>Custom Company Logo (₹1,999/yr)</b> anytime.';
+      sel.options[0].text = 'Add-On: +1 Extra Project (₹4,499/yr)';
+      sel.options[1].text = 'Add-On: +1 Single User (₹1,299/yr)';
+      sel.options[2].text = 'Add-On: +5 Users Bundle (₹4,999/yr)';
+      sel.options[3].text = 'Add-On: Custom Company Logo (₹1,999/yr)';
+    } else {
+      document.getElementById('pBasic').innerHTML = '₹999 <span>/ mo</span>';
+      document.getElementById('sBasic').innerText = 'Billed monthly • Cancel anytime';
+      document.getElementById('pPro').innerHTML = '₹2,499 <span>/ mo</span>';
+      document.getElementById('sPro').innerText = 'Billed monthly • Cancel anytime';
+      document.getElementById('pEnt').innerHTML = '₹3,999 <span>/ mo</span>';
+      document.getElementById('sEnt').innerText = 'Billed monthly • Cancel anytime';
+      document.getElementById('addonDesc').innerHTML =
+        'Need slightly more capacity? Add <b>+1 Extra Project (₹449/mo)</b>, ' +
+        '<b>+1 Single User (₹129/mo)</b>, <b>+5 Users Bundle (₹499/mo)</b>, ' +
+        'or <b>Custom Company Logo (₹199/mo)</b> anytime.';
+      sel.options[0].text = 'Add-On: +1 Extra Project (₹449/mo)';
+      sel.options[1].text = 'Add-On: +1 Single User (₹129/mo)';
+      sel.options[2].text = 'Add-On: +5 Users Bundle (₹499/mo)';
+      sel.options[3].text = 'Add-On: Custom Company Logo (₹199/mo)';
+    }
   }
 
-  function openPlan(name) {
-    const prices = {
-      'Basic Pack': mode === 'yr' ? '₹9,999/yr' : '₹999/mo',
-      'Pro Pack': mode === 'yr' ? '₹24,999/yr' : '₹2,499/mo',
-      'Enterprise Pack': mode === 'yr' ? '₹39,999/yr' : '₹3,999/mo'
-    };
-    openOrd(name + ' (' + prices[name] + ')');
+  function getAddonPrices() {
+    return billing === 'yearly'
+      ? { proj: 4499, user1: 1299, user5: 4999, logo: 1999, suffix: '/yr' }
+      : { proj: 449, user1: 129, user5: 499, logo: 199, suffix: '/mo' };
   }
 
-  function openOrd(plan) {
-    document.getElementById('oPlan').value = plan;
-    document.querySelector('#ordMdl form').style.display = 'block';
-    document.getElementById('okMsg').style.display = 'none';
-    document.getElementById('subBtn').disabled = false;
-    document.getElementById('subBtn').innerText = plan.includes('Trial') ? 'Create Instant Trial →' : 'Submit Request →';
+  function recalcOrderTotal() {
+    const pr = getAddonPrices();
+    let total = currentBasePrice;
+    const chosen = [];
+    if (document.getElementById('chkAoProj').checked) {
+      total += pr.proj; chosen.push('+1 Extra Project');
+    }
+    if (document.getElementById('chkAoUser1').checked) {
+      total += pr.user1; chosen.push('+1 Single User');
+    }
+    if (document.getElementById('chkAoUser5').checked) {
+      total += pr.user5; chosen.push('+5 Users Bundle');
+    }
+    if (document.getElementById('chkAoLogo').checked) {
+      total += pr.logo; chosen.push('Custom Company Logo');
+    }
+    const totalLabel = '₹' + total.toLocaleString('en-IN') + pr.suffix;
+    document.getElementById('ordTotalTxt').innerText = totalLabel;
+    document.getElementById('fPlan').value = chosen.length
+      ? currentBasePlan + ' + Add-On: ' + chosen.join(' + ')
+      : currentBasePlan;
+    document.getElementById('mSubBtn').innerHTML =
+      'Submit Order Request (' + totalLabel + ') &rarr;';
+  }
+
+  function openModal(planName) {
+    const isTrial = planName.toLowerCase().includes('trial');
+    const isAddon = planName.toLowerCase().includes('add-on');
+    const pr = getAddonPrices();
+    const cycleSuffix = billing === 'yearly' ? ' (Yearly)' : ' (Monthly)';
+
+    ['chkAoProj', 'chkAoUser1', 'chkAoUser5', 'chkAoLogo'].forEach(id => {
+      document.getElementById(id).checked = false;
+    });
+
+    if (isTrial) {
+      currentBasePlan = 'Free Trial (14 Days)';
+      currentBasePrice = 0;
+      document.getElementById('addonCartBox').style.display = 'none';
+      document.getElementById('mSubBtn').innerHTML =
+        'Activate 14-Day Free Trial &rarr;';
+    } else if (isAddon) {
+      currentBasePlan = planName + cycleSuffix;
+      if (planName.includes('Extra Project')) currentBasePrice = pr.proj;
+      else if (planName.includes('Single User')) currentBasePrice = pr.user1;
+      else if (planName.includes('5 Users')) currentBasePrice = pr.user5;
+      else if (planName.includes('Logo')) currentBasePrice = pr.logo;
+      document.getElementById('addonCartBox').style.display = 'none';
+      document.getElementById('mSubBtn').innerHTML =
+        'Submit Add-On (₹' + currentBasePrice.toLocaleString('en-IN') + pr.suffix + ') &rarr;';
+    } else {
+      currentBasePlan = planName + cycleSuffix;
+      const pLow = planName.toLowerCase();
+      if (pLow.includes('basic')) currentBasePrice = billing === 'yearly' ? 9999 : 999;
+      else if (pLow.includes('pro')) currentBasePrice = billing === 'yearly' ? 24999 : 2499;
+      else if (pLow.includes('enterprise')) currentBasePrice = billing === 'yearly' ? 39999 : 3999;
+
+      document.getElementById('addonCartBox').style.display = 'block';
+      document.getElementById('lblAoProj').innerText = '+₹' + pr.proj.toLocaleString('en-IN');
+      document.getElementById('lblAoUser1').innerText = '+₹' + pr.user1.toLocaleString('en-IN');
+      document.getElementById('lblAoUser5').innerText = '+₹' + pr.user5.toLocaleString('en-IN');
+      document.getElementById('lblAoLogo').innerText = '+₹' + pr.logo.toLocaleString('en-IN');
+
+      const isBasic = pLow.includes('basic');
+      document.getElementById('rowAoLogo').style.display = isBasic ? 'flex' : 'none';
+      document.getElementById('rowLogoFree').style.display = isBasic ? 'none' : 'block';
+      recalcOrderTotal();
+    }
+
+    document.getElementById('fPlan').value = currentBasePlan;
+    document.getElementById('mTitle').innerText =
+      isTrial ? 'Start 14-Day Free Trial' : 'Order ' + planName;
+    document.getElementById('fgComp').style.display = isAddon ? 'none' : 'block';
+    document.getElementById('fgName').style.display = isAddon ? 'none' : 'block';
+    document.getElementById('fgPhone').style.display = isAddon ? 'none' : 'block';
+    document.getElementById('mNote').innerText = isTrial
+      ? 'Instant workspace creation. Zero setup fee.'
+      : 'Existing projects, team & JMRs stay preserved with your registered email.';
+    document.getElementById('mStep1').style.display = 'block';
+    document.getElementById('mStep2').style.display = 'none';
     document.getElementById('ordMdl').classList.add('open');
   }
-
-  function clsOrd() { document.getElementById('ordMdl').classList.remove('open'); }
-
-  async function subOrd(e) {
-    e.preventDefault();
-    const btn = document.getElementById('subBtn');
-    const isTrial = document.getElementById('oPlan').value.toLowerCase().includes('trial');
-    btn.disabled = true;
-    btn.innerText = '⏳ Setting up workspace...';
-    const payload = {
-      action: 'autoRegisterCompany',
-      plan: document.getElementById('oPlan').value,
-      name: document.getElementById('oName').value.trim(),
-      company: document.getElementById('oComp').value.trim(),
-      email: document.getElementById('oMail').value.trim(),
-      phone: document.getElementById('oPhone').value.trim()
-    };
-    try {
-      const raw = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
-      const res = await raw.json();
-      if (res.status === 'exists') {
-        alert(res.message);
-        window.location.href = 'https://smartjmr-app.github.io/smartjmr-app/';
-        return;
-      }
-      if (isTrial && res.status === 'success') {
-        document.querySelector('#ordMdl form').style.display = 'none';
-        document.getElementById('okMsg').style.display = 'block';
-        return;
-      }
-      if (isTrial) {
-        alert('Setup error: ' + (res.message || 'Please check Apps Script deployment.'));
-        btn.disabled = false;
-        btn.innerText = 'Create Instant Trial →';
-        return;
-      }
-    } catch (err) {
-      if (isTrial) {
-        alert('Connection error: ' + err.message);
-        btn.disabled = false;
-        btn.innerText = 'Create Instant Trial →';
-        return;
-      }
-    }
-    const subj = encodeURIComponent('SmartJMR Plan Request: ' + payload.plan + ' - ' + payload.company);
-    const body = encodeURIComponent('Plan: ' + payload.plan + '\nName: ' + payload.name + '\nCompany: ' + payload.company + '\nEmail: ' + payload.email + '\nPhone: ' + payload.phone);
-    window.location.href = 'mailto:team.scaleaxis@https://gmail.com' + subj + '&body=' + body;
-    clsOrd();
+  function openAddonModal() {
+    openModal(document.getElementById('addonSel').value);
   }
+
+  function closeModal() {
+    document.getElementById('ordMdl').classList.remove('open');
+  }
+
+  async function submitOrder() {
+    const plan = document.getElementById('fPlan').value.trim();
+    const isAddon = plan.toLowerCase().includes('add-on') &&
+      !plan.toLowerCase().includes('pack');
+    const company = document.getElementById('fComp').value.trim();
+    const name = document.getElementById('fName').value.trim();
+    const email = document.getElementById('fEmail').value.trim().toLowerCase();
+    const phone = document.getElementById('fPhone').value.trim();
+
+    if (!email) return alert('Please enter your Work Email ID.');
+    if (!isAddon && (!company || !name || !phone)) {
+      return alert('Please fill Company Name, Full Name, and Mobile Number.');
+    }
+
+    const btn = document.getElementById('mSubBtn');
+    btn.disabled = true;
+    btn.innerText = 'Processing... Please wait';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'autoRegisterCompany',
+          plan: plan, company: company, name: name, email: email, phone: phone
+        })
+      });
+      const d = await res.json();
+      btn.disabled = false;
+
+      if (d.status === 'exists') {
+        btn.innerHTML = 'Activate 14-Day Free Trial &rarr;';
+        return alert(d.message);
+      }
+      if (d.status !== 'success') {
+        btn.innerHTML = 'Try Again &rarr;';
+        return alert(d.message || 'Could not process request.');
+      }
+
+      const isTrial = plan.toLowerCase().includes('trial');
+      document.getElementById('sTitle').innerText = isTrial
+        ? '14-Day Free Trial Activated!'
+        : (d.updated ? 'Plan / Add-On Request Logged!' : 'Workspace Created!');
+      document.getElementById('sDesc').innerText = isTrial
+        ? 'Your SmartJMR workspace for ' + company +
+          ' is ready! User ID & temporary password sent to your email.'
+        : 'Thank you! Your request for ' + plan +
+          ' has been logged. Once payment is confirmed, limits activate automatically.';
+      document.getElementById('sMail').innerText = email;
+      document.getElementById('mStep1').style.display = 'none';
+      document.getElementById('mStep2').style.display = 'block';
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerHTML = 'Try Again &rarr;';
+      alert('Network error. Please check internet and try again.');
+    }
+  }
+
+  function openLegal(type) {
+    const titles = {
+      terms: 'Terms & Conditions',
+      privacy: 'Privacy Policy',
+      refund: 'Refund & Cancellation Policy',
+      contact: 'Contact Us — ScaleAxis'
+    };
+    const body = {
+      terms: '<p><b>1. Service Scope:</b> SmartJMR is a cloud-based construction ' +
+        'measurement and billing workflow platform provided by ScaleAxis.</p>' +
+        '<p><b>2. Subscriptions &amp; Quotas:</b> Plans are billed monthly or annually. ' +
+        'Active project and user limits apply per your subscribed tier.</p>' +
+        '<p><b>3. Data Ownership:</b> All JMR records, measurements, and site photos ' +
+        'belong exclusively to the subscribing company.</p>',
+      privacy: '<p><b>1. Data Protection:</b> We collect only necessary business contact ' +
+        'and project measurement data to operate your SmartJMR workspace.</p>' +
+        '<p><b>2. Zero Data Sharing:</b> ScaleAxis never sells, rents, or shares your ' +
+        'company or contractor billing records with third parties.</p>',
+      refund: '<p><b>1. Free Trial:</b> We offer a 14-day Free Trial (up to 10 JMRs) ' +
+        'so you can thoroughly evaluate SmartJMR before purchasing.</p>' +
+        '<p><b>2. Cancellations &amp; Refunds:</b> Subscriptions may be cancelled anytime ' +
+        'prior to renewal. Once a paid period begins, fees are non-refundable except ' +
+        'in cases of duplicate billing.</p>',
+      contact: '<p><b>ScaleAxis Digital Solutions</b></p>' +
+        '<p><b>Support &amp; Sales Email:</b> team.scaleaxis@gmail.com</p>' +
+        '<p><b>Response Time:</b> Within 4 business hours (Mon–Sat, 9:30 AM – 7:00 PM IST).</p>'
+    };
+    document.getElementById('lTitle').innerText = titles[type];
+    document.getElementById('lBody').innerHTML = body[type];
+    document.getElementById('legalMdl').classList.add('open');
+  }
+</script>
+</body>
+</html>
+
+
+    
 </script>
 </body>
 </html>
