@@ -343,15 +343,16 @@
   let currentBasePlan = '';
   let currentBasePrice = 0;
 
-  function setBill(mode) {
-    billing = mode;
-    document.getElementById('bYr').classList.toggle('act', mode === 'yearly');
-    document.getElementById('bMo').classList.toggle('act', mode === 'monthly');
+    function setBill(mode) {
+    const isYr = (mode === 'yr' || mode === 'yearly');
+    billing = isYr ? 'yearly' : 'monthly';
+    document.getElementById('bYr').classList.toggle('act', isYr);
+    document.getElementById('bMo').classList.toggle('act', !isYr);
     const sel = document.getElementById('addonSel');
 
-    if (mode === 'yearly') {
-      document.getElementById('pBasic').innerHTML = '₹9,999 <span>/ yr</span>';
-      document.getElementById('sBasic').innerText = 'Save ₹1,989 vs monthly';
+    if (isYr) {
+      document.getElementById('pBas').innerHTML = '₹9,999 <span>/ yr</span>';
+      document.getElementById('sBas').innerText = 'Save ₹1,989 vs monthly';
       document.getElementById('pPro').innerHTML = '₹24,999 <span>/ yr</span>';
       document.getElementById('sPro').innerText = 'Save ₹4,989 vs monthly';
       document.getElementById('pEnt').innerHTML = '₹39,999 <span>/ yr</span>';
@@ -365,8 +366,8 @@
       sel.options[2].text = 'Add-On: +5 Users Bundle (₹4,999/yr)';
       sel.options[3].text = 'Add-On: Custom Company Logo (₹1,999/yr)';
     } else {
-      document.getElementById('pBasic').innerHTML = '₹999 <span>/ mo</span>';
-      document.getElementById('sBasic').innerText = 'Billed monthly • Cancel anytime';
+      document.getElementById('pBas').innerHTML = '₹999 <span>/ mo</span>';
+      document.getElementById('sBas').innerText = 'Billed monthly • Cancel anytime';
       document.getElementById('pPro').innerHTML = '₹2,499 <span>/ mo</span>';
       document.getElementById('sPro').innerText = 'Billed monthly • Cancel anytime';
       document.getElementById('pEnt').innerHTML = '₹3,999 <span>/ mo</span>';
@@ -411,6 +412,10 @@
       : currentBasePlan;
     document.getElementById('mSubBtn').innerHTML =
       'Submit Order Request (' + totalLabel + ') &rarr;';
+  }
+
+  function openOrd(planName) {
+    openModal(planName);
   }
 
   function openModal(planName) {
@@ -470,6 +475,7 @@
     document.getElementById('mStep2').style.display = 'none';
     document.getElementById('ordMdl').classList.add('open');
   }
+
   function openAddonModal() {
     openModal(document.getElementById('addonSel').value);
   }
@@ -566,12 +572,6 @@
     document.getElementById('lBody').innerHTML = body[type];
     document.getElementById('legalMdl').classList.add('open');
   }
-</script>
-</body>
-</html>
-
-
-    
 </script>
 </body>
 </html>
