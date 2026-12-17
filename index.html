@@ -207,6 +207,22 @@
     margin-bottom:10px; line-height:1.6;
   }
   @media(max-width:640px){ .nav-links a{display:none;} }
+  /* Universal Mobile Responsive Shield — Zero Horizontal Overflow */
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, svg, input, select, button, table { max-width: 100%; }
+  .addon-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
+  .addon-sel {
+    width: 100%; max-width: 100%; padding: 10px 12px;
+    border: 1.5px solid #cbd5e1; border-radius: 9px;
+    font-size: 13.5px; font-weight: 600; color: var(--navy);
+    background: #fff; white-space: normal; word-wrap: break-word; line-height: 1.35;
+  }
+  .mbody { width: 100%; max-width: 450px; box-sizing: border-box; }
+  @media(min-width: 768px) {
+    .addon-act { width: auto; }
+    .addon-sel { width: auto; max-width: 350px; }
+  }
+
 </style>
 </head>
 <body>
