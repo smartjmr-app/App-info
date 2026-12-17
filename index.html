@@ -235,7 +235,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="badge">BUILT FOR CIVIL &amp; INFRASTRUCTURE CONTRACTORS</div>
+    <div class="badge">BUILT FOR CIVIL CONSTRUCTION &amp; ENGINEERING TEAMS</div>
     <h1>Joint Measurement Reports, Digitized & Approved in Minutes</h1>
     <p>SmartJMR by ScaleAxis replaces paper measurement works and
       follow-ups with mobile-first Joint Measurement Reports, 3-tier
@@ -332,8 +332,9 @@
     <div class="tog-wrap">
       <div class="tog">
         <button id="bYr" class="act" onclick="setBill('yr')">
-          Yearly Plan (Save 17%)
-        </button>
+          Yearly Plan 
+<span style="background:#f59e0b;color:#0f294a;font-size:13px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px">2 Months Free</span>
+        </button>  
         <button id="bMo" onclick="setBill('mo')">Monthly Plan</button>
       </div>
     </div>
@@ -434,7 +435,7 @@
 </option>
         </select>
         <button class="btn-addon" onclick="openAddonModal()">
-          Request Add-On / Quote &rarr;
+          Buy Add-On / Get Quote &rarr;
         </button>
       </div>
     </div>
@@ -649,7 +650,7 @@
         '<b>+1 Extra Project (&#8377;449/mo)</b>, ' +
         '<b>+1 Single User (&#8377;129/mo)</b>, ' +
         '<b>+5 Users Bundle (&#8377;499/mo)</b>, or ' +
-        '<b>Custom Company Logo (&#8377;1,999/yr)</b>, or request a ' +
+        '<b>Custom Company Logo (&#8377;199/mo)</b>, or request a ' +
         '<b>Custom Enterprise Quote (20+ Projects / 60+ Users)</b> anytime.';
       sel.options[0].text = 'Add-On: +1 Extra Project (₹449/mo)';
       sel.options[1].text = 'Add-On: +1 Single User (₹129/mo)';
@@ -699,7 +700,7 @@
       ? currentBasePlan + ' + Add-On: ' + chosen.join(' + ')
       : currentBasePlan;
     document.getElementById('mSubBtn').innerHTML =
-      'Submit Order Request (' + totalLabel + ') &rarr;';
+      'Proceed to Pay (' + totalLabel + ') &rarr;';
   }
 
   function openOrd(planName) {
@@ -731,7 +732,7 @@
       else if (planName.includes('Logo')) currentBasePrice = pr.logo;
       document.getElementById('addonCartBox').style.display = 'none';
       document.getElementById('mSubBtn').innerHTML =
-        'Submit Add-On (₹' +
+        'Proceed to Pay (₹' +
         currentBasePrice.toLocaleString('en-IN') + pr.suffix + ') &rarr;';
     } else {
       currentBasePlan = planName + cycleSuffix;
@@ -772,14 +773,18 @@
     if (isCustom) {
       document.getElementById('mSubBtn').innerHTML = 'Request Custom Enterprise Quote &rarr;';
     }
-    document.getElementById('mNote').innerHTML = isTrial
+        document.getElementById('mNote').innerHTML = isTrial
       ? 'Instant workspace creation. Zero setup fee. &bull; ' +
         '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
         'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
-      : 'Existing projects, team &amp; JMRs stay preserved with your email.<br/>' +
-        'Taxes extra as applicable &bull; ' +
-        '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
-        'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>';
+      : (isCustom
+        ? 'Our enterprise team will contact you within 24 business hours with a custom volume quote.<br/>' +
+          '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
+          'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
+        : 'Existing projects, team &amp; JMRs stay preserved with your email.<br/>' +
+          'Taxes extra as applicable &bull; ' +
+          '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
+          'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>');
     document.getElementById('mStep1').style.display = 'block';
     document.getElementById('mStep2').style.display = 'none';
     document.getElementById('ordMdl').classList.add('open');
