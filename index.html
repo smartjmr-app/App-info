@@ -777,7 +777,7 @@
       currentBasePlan = planName + cycleSuffix;
       const pLow = planName.toLowerCase();
       if (pLow.includes('basic')) {
-        currentBasePrice = billing === 'yearly' ? 9999 : 999;
+        currentBasePrice = billing === 'yearly' ? 1 : 999;
       } else if (pLow.includes('pro')) {
         currentBasePrice = billing === 'yearly' ? 24999 : 2499;
       } else if (pLow.includes('enterprise')) {
