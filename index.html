@@ -6,6 +6,15 @@
 <title>SmartJMR by ScaleAxis — Digital Joint Measurement Report</title>
 <meta name="google-site-verification"
   content="-V4CD-ddEOxKkMeBoQzVlqFaObE07PiyRJ-aQXlIHXs" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ScaleAxis",
+  "alternateName": "SmartJMR by ScaleAxis",
+  "url": "https://smartjmr-app.github.io/App-info/"
+}
+</script>
 <style>
   :root {
     --navy:#0f294a; --blue:#1e3a8a; --sky:#38bdf8;
@@ -224,6 +233,7 @@
   }
 
 </style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
 
@@ -299,8 +309,8 @@
       </div>
       <div class="card">
         <div class="ico">🚰</div>
-        <h3>MEP, Sleeves &amp; Ducting</h3>
-        <p>Measure <b>UPVC/GI Sleeves</b>, plumbing/firefighting pipes, electrical
+        <h3>MEP Work</h3>
+        <p>Measure <b>Sleeves</b>, plumbing/firefighting pipes, electrical
           conduits, HVAC duct perimeters, and stage-wise billing percentages.</p>
       </div>
       <div class="card">
@@ -311,7 +321,7 @@
       </div>
       <div class="card">
         <div class="ico">📄</div>
-        <h3>Audit-Ready A4 PDFs &amp; Excel</h3>
+        <h3>Bill-Ready A4 PDFs &amp; Excel</h3>
         <p>Generate print-ready A4 JMRs with company branding, live site photos,
           and 1-click Excel exports across all 3 divisions.</p>
       </div>
@@ -359,7 +369,7 @@
       <div class="tog">
         <button id="bYr" class="act" onclick="setBill('yr')">
           Yearly Plan 
-<span style="background:#f59e0b;color:#0f294a;font-size:13px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px">2 Months Free</span>
+<span style="background:#f59e0b;color:#0f294a;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;display:inline-block">2 Months Free</span>
         </button>  
         <button id="bMo" onclick="setBill('mo')">Monthly Plan</button>
       </div>
@@ -640,6 +650,7 @@
   let billing = 'yearly';
   let currentBasePlan = '';
   let currentBasePrice = 0;
+  let currentTotalAmount = 0;
 
   function setBill(mode) {
     const isYr = (mode === 'yr' || mode === 'yearly');
@@ -729,7 +740,7 @@
       : currentBasePlan;
     document.getElementById('mSubBtn').innerHTML =
       'Proceed to Pay (' + totalLabel + ') &rarr;';
-  }
+  currentTotalAmount = total;}
 
   function openOrd(planName) {
     const isTrial = planName.toLowerCase().includes('trial');
@@ -825,11 +836,13 @@
   function closeOrd() {
     document.getElementById('ordMdl').classList.remove('open');
   }
-
   async function submitOrder() {
     const plan = document.getElementById('fPlan').value.trim();
-    const isAddon = plan.toLowerCase().includes('add-on') &&
-      !plan.toLowerCase().includes('pack');
+    const pLow = plan.toLowerCase();
+    const isTrial = pLow.includes('trial');
+    const isCustom = pLow.includes('custom enterprise');
+    const isAddon = pLow.includes('add-on') && !pLow.includes('pack');
+
     const company = document.getElementById('fComp').value.trim();
     const name = document.getElementById('fName').value.trim();
     const email = document.getElementById('fEmail').value.trim().toLowerCase();
@@ -841,48 +854,146 @@
     }
 
     const btn = document.getElementById('mSubBtn');
+    const origBtnHtml = btn.innerHTML;
     btn.disabled = true;
     btn.innerText = 'Processing... Please wait';
 
+    // १. Free Trial किंवा Custom Quote असल्यास थेट जुन्या पद्धतीने रजिस्टर करणे
+    if (isTrial || isCustom) {
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'autoRegisterCompany',
+            plan: plan, company: company,
+            name: name, email: email, phone: phone
+          })
+        });
+        const d = await res.json();
+        btn.disabled = false;
+
+        if (d.status === 'exists') {
+          btn.innerHTML = origBtnHtml;
+          return alert(d.message);
+        }
+        if (d.status !== 'success') {
+          btn.innerHTML = origBtnHtml;
+          return alert(d.message || 'Could not process request.');
+        }
+
+        document.getElementById('sTitle').innerText = isTrial
+          ? '14-Day Free Trial Activated!'
+          : 'Custom Enterprise Quote Requested!';
+        document.getElementById('sDesc').innerText = isTrial
+          ? 'Your SmartJMR workspace for ' + company +
+            ' is ready! User ID & temporary password sent to your email.'
+          : 'Thank you! Our enterprise team will reach out within 24 hours.';
+        document.getElementById('sMail').innerText = email;
+        document.getElementById('mStep1').style.display = 'none';
+        document.getElementById('mStep2').style.display = 'block';
+      } catch (e) {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        alert('Network error. Please check internet and try again.');
+      }
+      return;
+    }
+
+    // २. Paid Plan किंवा Add-On साठी Razorpay Order तयार करणे
+    const payableAmt = currentTotalAmount || currentBasePrice;
     try {
-      const res = await fetch(API_URL, {
+      const ordRes = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify({
-          action: 'autoRegisterCompany',
-          plan: plan, company: company,
-          name: name, email: email, phone: phone
+          action: 'createRazorpayOrder',
+          amount: payableAmt,
+          plan: plan,
+          company: company,
+          name: name,
+          email: email,
+          phone: phone
         })
       });
-      const d = await res.json();
-      btn.disabled = false;
+      const ordData = await ordRes.json();
 
-      if (d.status === 'exists') {
-        btn.innerHTML = 'Activate 14-Day Free Trial &rarr;';
-        return alert(d.message);
-      }
-      if (d.status !== 'success') {
-        btn.innerHTML = 'Try Again &rarr;';
-        return alert(d.message || 'Could not process request.');
+      if (ordData.status !== 'success') {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+        return alert(ordData.message || 'Could not initiate payment.');
       }
 
-      const isTrial = plan.toLowerCase().includes('trial');
-      document.getElementById('sTitle').innerText = isTrial
-        ? '14-Day Free Trial Activated!'
-        : (d.updated ? 'Plan / Add-On Request Logged!' : 'Workspace Created!');
-      document.getElementById('sDesc').innerText = isTrial
-        ? 'Your SmartJMR workspace for ' + company +
-          ' is ready! User ID & temporary password sent to your email.'
-        : 'Thank you! Your request for ' + plan +
-          ' has been logged. Once payment is confirmed, limits activate.';
-      document.getElementById('sMail').innerText = email;
-      document.getElementById('mStep1').style.display = 'none';
-      document.getElementById('mStep2').style.display = 'block';
+      // ३. Razorpay Checkout पॉप-अप उघडणे
+      const options = {
+        key: ordData.keyId,
+        amount: ordData.amount,
+        currency: 'INR',
+        name: 'ScaleAxis',
+        description: plan,
+        order_id: ordData.orderId,
+        prefill: {
+          name: name,
+          email: email,
+          contact: phone
+        },
+        theme: { color: '#0f294a' },
+        handler: async function (rzpResponse) {
+          btn.innerText = 'Verifying Payment & Activating...';
+          try {
+            const verRes = await fetch(API_URL, {
+              method: 'POST',
+              body: JSON.stringify({
+                action: 'verifyRazorpayPayment',
+                razorpay_order_id: rzpResponse.razorpay_order_id,
+                razorpay_payment_id: rzpResponse.razorpay_payment_id,
+                razorpay_signature: rzpResponse.razorpay_signature,
+                amount: payableAmt,
+                plan: plan,
+                company: company,
+                name: name,
+                email: email,
+                phone: phone
+              })
+            });
+            const verData = await verRes.json();
+            btn.disabled = false;
+
+            if (verData.status !== 'success') {
+              btn.innerHTML = origBtnHtml;
+              return alert('Payment received, but activation issue: ' + verData.message + ' (Contact team.scaleaxis@gmail.com)');
+            }
+
+            document.getElementById('sTitle').innerText = verData.updated
+              ? 'Plan / Add-On Activated Instantly!'
+              : 'Workspace Activated Instantly!';
+            document.getElementById('sDesc').innerText =
+              'Payment successful! Your ' + plan +
+              ' is now active. Login details have been emailed to you.';
+            document.getElementById('sMail').innerText = email;
+            document.getElementById('mStep1').style.display = 'none';
+            document.getElementById('mStep2').style.display = 'block';
+          } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = origBtnHtml;
+            alert('Verification network error. Please contact team.scaleaxis@gmail.com with Payment ID: ' + rzpResponse.razorpay_payment_id);
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.innerHTML = origBtnHtml;
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
     } catch (e) {
       btn.disabled = false;
-      btn.innerHTML = 'Try Again &rarr;';
-      alert('Network error. Please check internet and try again.');
+      btn.innerHTML = origBtnHtml;
+      alert('Network error while connecting to payment gateway.');
     }
   }
+  
   function openLegal(type) {
     const titles = {
       terms: 'Terms & Conditions',
@@ -893,7 +1004,7 @@
     const body = {
       terms:
         '<p><b>1. Acceptance of Terms:</b> By accessing or subscribing to ' +
-        '<b>SmartJMR</b> ("Service"), operated by <b>ScaleAxis Digital Solutions</b>, ' +
+        '<b>SmartJMR</b> ("Service"), operated by <b>ScaleAxis</b>, ' +
         'you agree to be bound by these Terms &amp; Conditions.</p>' +
         '<p><b>2. Scope of Service:</b> SmartJMR is a cloud-based B2B SaaS platform ' +
         'for construction Joint Measurement Reports (JMR), digital sign-offs, and ' +
@@ -909,7 +1020,7 @@
         'measurement entries or third-party internet outages.</p>' +
         '<p><b>6. Governing Law &amp; Jurisdiction:</b> These terms are governed by ' +
         'the laws of India. Any disputes shall be subject to the exclusive ' +
-        'jurisdiction of the courts in <b>Pune, Maharashtra, India</b>.</p>',
+        'jurisdiction of the courts in <b>Maharashtra, India</b>.</p>',
 
       privacy:
         '<p><b>1. Regulatory Compliance:</b> This Privacy Policy is published in ' +
@@ -944,14 +1055,10 @@
         'days</b>, subject to standard banking settlement timelines.</p>',
 
       contact:
-        '<p><b>Legal Entity / Proprietor:</b> [xx Company owner xx] (Operating as ScaleAxis)</p>' + '<p><b>Product:</b> SmartJMR — Construction JMR &amp; Billing Platform</p>' +
-        '<p><b>Registered Office Address:</b> [Ichalkaranji, Maharashtra - 416 115, India]</p>' +
-        '<p><b>Official Support &amp; Billing Email:</b> ' +
-        '<a href="mailto:team.scaleaxis@gmail.com">team.scaleaxis@gmail.com</a></p>' +
-        '<p><b>Customer Support Phone:</b> [+91-XXXXXXXXXX]</p>' +
-        '<p><b>Support Hours:</b> Monday to Friday, 10:00 AM – 6:30 PM IST</p>' +
-        '<p><b>Grievance Officer (IT Rules Compliance):</b> [xx Company owner xx] , ScaleAxis' +
-        '(Response within 24–48 business hours).</p>'
+        '<p><b>Brand / Product:</b> SmartJMR by <b><u>ScaleAxis</u></b> (Digital Construction JMR)</p>'+
+        '<p><b>Location:</b> Maharashtra, India</p>' + 
+        '<p><b>Official Support &amp; Grievance Email:</b> <a  href="mailto:team.scaleaxis@gmail.com">team.scaleaxis@gmail.com</a></p>' +
+       '<p><b>Support Hours:</b> Monday to Friday, 10:00 AM – 6:30 PM IST (Response within 24–48 business hours)</p>'
     };
     document.getElementById('lTitle').innerText = titles[type];
     document.getElementById('lBody').innerHTML = body[type];
