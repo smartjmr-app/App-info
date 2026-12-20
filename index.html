@@ -660,7 +660,7 @@
     const sel = document.getElementById('addonSel');
 
     if (isYr) {
-      document.getElementById('pBas').innerHTML = '&#8377;9,999 <span>/ yr</span>';
+      document.getElementById('pBas').innerHTML = '&#8377;1 <span>/ yr</span>';
       document.getElementById('sBas').innerText = 'Save ₹1,989 vs monthly';
       document.getElementById('pPro').innerHTML = '&#8377;24,999 <span>/ yr</span>';
       document.getElementById('sPro').innerText = 'Save ₹4,989 vs monthly';
@@ -675,8 +675,8 @@
         '<b>Custom Enterprise Quote (20+ Projects / 60+ Users)</b> anytime.';
       sel.options[0].text = 'Add-On: +1 Extra Project (₹4,499/yr)';
       sel.options[1].text = 'Add-On: +1 Single User (₹1,299/yr)';
-      sel.options[2].text = 'Add-On: +5 Users Bundle (₹4,999/yr)';
-      sel.options[3].text = 'Add-On: Custom Company Logo (₹1,999/yr)';
+      sel.options[2].text = 'Add-On: +5 Users Bundle (₹1/yr)';
+      sel.options[3].text = 'Add-On: Custom Company Logo (₹1/yr)';
     } else {
       document.getElementById('pBas').innerHTML = '&#8377;999 <span>/ mo</span>';
       document.getElementById('sBas').innerText = 'Billed monthly • Cancel anytime';
@@ -700,7 +700,7 @@
 
   function getAddonPrices() {
     return billing === 'yearly'
-      ? { proj: 4499, user1: 1299, user5: 4999, logo: 1999, suffix: '/yr' }
+      ? { proj: 4499, user1: 1299, user5: 1, logo: 1, suffix: '/yr' }
       : { proj: 449, user1: 129, user5: 499, logo: 199, suffix: '/mo' };
   }
 
