@@ -1064,6 +1064,39 @@
     document.getElementById('lBody').innerHTML = body[type];
     document.getElementById('legalMdl').classList.add('open');
   }
+
+window.addEventListener('DOMContentLoaded', () => {
+  const qp = new URLSearchParams(window.location.search);
+  const em = (qp.get('email') || '').trim();
+  const mode = (qp.get('mode') || '').trim();
+  if (!em && mode !== 'upgrade') return;
+
+  const plan = (qp.get('plan') || '').trim();
+  const comp = (qp.get('company') || '').trim();
+  const name = (qp.get('name') || '').trim();
+  const phone = (qp.get('phone') || '').trim();
+
+  if (plan && typeof openOrder === 'function') {
+    try { openOrder(plan); } catch (e) {}
+  }
+
+  setTimeout(() => {
+    const compEl = document.getElementById('ordCompany') || document.querySelector('input[placeholder*="Skyline"], input[name*="company" i]');
+    const nameEl = document.getElementById('ordName') || document.querySelector('input[placeholder*="Rajesh Kulkarni"], input[name*="name" i]');
+    const emailEl = document.getElementById('ordEmail') || document.querySelector('input[type="email"]');
+    const phoneEl = document.getElementById('ordPhone') || document.querySelector('input[type="tel"], input[placeholder*="98220"]');
+
+    if (compEl && comp) compEl.value = comp;
+    if (nameEl && name) nameEl.value = name;
+    if (phoneEl && phone) phoneEl.value = phone;
+    if (emailEl && em) {
+      emailEl.value = em;
+      emailEl.readOnly = true;
+      emailEl.style.background = '#f1f5f9';
+    }
+  }, 150);
+});
+
   
 </script>
 </body>
