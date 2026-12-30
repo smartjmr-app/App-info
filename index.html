@@ -742,7 +742,7 @@
       'Proceed to Pay (' + totalLabel + ') &rarr;';
   currentTotalAmount = total;}
 
-  function openOrd(planName) {
+    function openOrd(planName) {
     const isTrial = planName.toLowerCase().includes('trial');
     const isCustom = planName.toLowerCase().includes('custom enterprise');
     const isAddon = planName.toLowerCase().includes('add-on') || isCustom;
@@ -757,73 +757,58 @@
       document.getElementById('chkAoLogo').checked = false;
     }
 
+    document.getElementById('lblAoProj').innerText = '₹' + pr.proj.toLocaleString('en-IN');
+    document.getElementById('lblAoUser1').innerText = '₹' + pr.user1.toLocaleString('en-IN');
+    document.getElementById('lblAoUser5').innerText = '₹' + pr.user5.toLocaleString('en-IN');
+    document.getElementById('lblAoLogo').innerText = '+₹' + pr.logo.toLocaleString('en-IN');
+
     if (isTrial) {
       currentBasePlan = 'Free Trial (14 Days)';
       currentBasePrice = 0;
       document.getElementById('addonCartBox').style.display = 'none';
-      document.getElementById('mSubBtn').innerHTML =
-        'Activate 14-Day Free Trial &rarr;';
-    } else if (isAddon) {
-      currentBasePlan = planName + cycleSuffix;
-      if (planName.includes('Extra Project')) currentBasePrice = pr.proj;
-      else if (planName.includes('Single User')) currentBasePrice = pr.user1;
-      else if (planName.includes('5 Users')) currentBasePrice = pr.user5;
-      else if (planName.includes('Logo')) currentBasePrice = pr.logo;
+      document.getElementById('mSubBtn').innerHTML = 'Activate 14-Day Free Trial &rarr;';
+    } else if (isCustom) {
+      currentBasePlan = planName;
+      currentBasePrice = 0;
       document.getElementById('addonCartBox').style.display = 'none';
-      document.getElementById('mSubBtn').innerHTML =
-        'Proceed to Pay (₹' +
-        currentBasePrice.toLocaleString('en-IN') + pr.suffix + ') &rarr;';
+      document.getElementById('mSubBtn').innerHTML = 'Request Custom Enterprise Quote &rarr;';
+    } else if (isAddon) {
+      currentBasePlan = 'Add-On Top-Up' + cycleSuffix;
+      currentBasePrice = 0;
+      if (planName.includes('Extra Project')) { aoQty.proj = 1; document.getElementById('qtyAoProj').innerText = '1'; }
+      else if (planName.includes('Single User')) { aoQty.user1 = 1; document.getElementById('qtyAoUser1').innerText = '1'; }
+      else if (planName.includes('5 Users')) { aoQty.user5 = 1; document.getElementById('qtyAoUser5').innerText = '1'; }
+      else if (planName.includes('Logo') && document.getElementById('chkAoLogo')) { document.getElementById('chkAoLogo').checked = true; }
+
+      document.getElementById('addonCartBox').style.display = 'block';
+      document.getElementById('rowAoLogo').style.display = 'flex';
+      document.getElementById('rowLogoFree').style.display = 'none';
+      recalcOrderTotal();
     } else {
       currentBasePlan = planName + cycleSuffix;
       const pLow = planName.toLowerCase();
-      if (pLow.includes('basic')) {
-        currentBasePrice = billing === 'yearly' ? 1 : 999;
-      } else if (pLow.includes('pro')) {
-        currentBasePrice = billing === 'yearly' ? 24999 : 2499;
-      } else if (pLow.includes('enterprise')) {
-        currentBasePrice = billing === 'yearly' ? 39999 : 3999;
-      }
+      if (pLow.includes('basic')) currentBasePrice = billing === 'yearly' ? 1 : 999;
+      else if (pLow.includes('pro')) currentBasePrice = billing === 'yearly' ? 24999 : 2499;
+      else if (pLow.includes('enterprise')) currentBasePrice = billing === 'yearly' ? 39999 : 3999;
 
       document.getElementById('addonCartBox').style.display = 'block';
-      document.getElementById('lblAoProj').innerText =
-        '₹' + pr.proj.toLocaleString('en-IN');
-      document.getElementById('lblAoUser1').innerText =
-        '₹' + pr.user1.toLocaleString('en-IN');
-      document.getElementById('lblAoUser5').innerText =
-        '₹' + pr.user5.toLocaleString('en-IN');
-      document.getElementById('lblAoLogo').innerText =
-        '+₹' + pr.logo.toLocaleString('en-IN');
-
       const isBasic = pLow.includes('basic');
-      document.getElementById('rowAoLogo').style.display =
-        isBasic ? 'flex' : 'none';
-      document.getElementById('rowLogoFree').style.display =
-        isBasic ? 'none' : 'block';
+      document.getElementById('rowAoLogo').style.display = isBasic ? 'flex' : 'none';
+      document.getElementById('rowLogoFree').style.display = isBasic ? 'none' : 'block';
       recalcOrderTotal();
     }
 
-    document.getElementById('fPlan').value = currentBasePlan;
-    document.getElementById('mTitle').innerText =
-      isTrial ? 'Start 14-Day Free Trial' : 'Order ' + planName;
-        const hideCompany = isAddon && !isCustom;
+    document.getElementById('mTitle').innerText = isTrial ? 'Start 14-Day Free Trial' : 'Order ' + planName;
+    const hideCompany = isAddon && !isCustom;
     document.getElementById('fgComp').style.display = hideCompany ? 'none' : 'block';
     document.getElementById('fgName').style.display = hideCompany ? 'none' : 'block';
     document.getElementById('fgPhone').style.display = hideCompany ? 'none' : 'block';
-    if (isCustom) {
-      document.getElementById('mSubBtn').innerHTML = 'Request Custom Enterprise Quote &rarr;';
-    }
-        document.getElementById('mNote').innerHTML = isTrial
-      ? 'Instant workspace creation. Zero setup fee. &bull; ' +
-        '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
-        'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
+
+    document.getElementById('mNote').innerHTML = isTrial
+      ? 'Instant workspace creation. Zero setup fee. &bull; <a href="javascript:void(0)" onclick="openLegal(\'terms\')" style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
       : (isCustom
-        ? 'Our enterprise team will contact you within 24 business hours with a custom volume quote.<br/>' +
-          '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
-          'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
-        : 'Existing projects, team &amp; JMRs stay preserved with your email.<br/>' +
-          'Taxes extra as applicable &bull; ' +
-          '<a href="javascript:void(0)" onclick="openLegal(\'terms\')" ' +
-          'style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>');
+        ? 'Our enterprise team will contact you within 24 business hours with a custom volume quote.<br/><a href="javascript:void(0)" onclick="openLegal(\'terms\')" style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>'
+        : 'Existing projects, team &amp; JMRs stay preserved with your email.<br/>Taxes extra as applicable &bull; <a href="javascript:void(0)" onclick="openLegal(\'terms\')" style="color:#1e3a8a;text-decoration:underline">T&amp;C Apply</a>');
     document.getElementById('mStep1').style.display = 'block';
     document.getElementById('mStep2').style.display = 'none';
     document.getElementById('ordMdl').classList.add('open');
@@ -1076,27 +1061,19 @@ window.addEventListener('DOMContentLoaded', () => {
   const name = (qp.get('name') || '').trim();
   const phone = (qp.get('phone') || '').trim();
 
-  if (plan && typeof openOrder === 'function') {
-    try { openOrder(plan); } catch (e) {}
+  if (plan && typeof openOrd === 'function') {
+    openOrd(plan);
   }
 
-  setTimeout(() => {
-    const compEl = document.getElementById('ordCompany') || document.querySelector('input[placeholder*="Skyline"], input[name*="company" i]');
-    const nameEl = document.getElementById('ordName') || document.querySelector('input[placeholder*="Rajesh Kulkarni"], input[name*="name" i]');
-    const emailEl = document.getElementById('ordEmail') || document.querySelector('input[type="email"]');
-    const phoneEl = document.getElementById('ordPhone') || document.querySelector('input[type="tel"], input[placeholder*="98220"]');
-
-    if (compEl && comp) compEl.value = comp;
-    if (nameEl && name) nameEl.value = name;
-    if (phoneEl && phone) phoneEl.value = phone;
-    if (emailEl && em) {
-      emailEl.value = em;
-      emailEl.readOnly = true;
-      emailEl.style.background = '#f1f5f9';
-    }
-  }, 150);
+  if (comp && document.getElementById('fComp')) document.getElementById('fComp').value = comp;
+  if (name && document.getElementById('fName')) document.getElementById('fName').value = name;
+  if (phone && document.getElementById('fPhone')) document.getElementById('fPhone').value = phone;
+  if (em && document.getElementById('fEmail')) {
+    document.getElementById('fEmail').value = em;
+    document.getElementById('fEmail').readOnly = true;
+    document.getElementById('fEmail').style.background = '#f1f5f9';
+  }
 });
-
   
 </script>
 </body>
